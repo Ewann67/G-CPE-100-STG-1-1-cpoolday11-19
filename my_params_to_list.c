@@ -20,17 +20,6 @@ int my_put_in_list(linked_list_t **list, void *data)
     return 0;
 }
 
-void my_show_list(linked_list_t *list)
-{
-    linked_list_t *tmp = list;
-
-    while (tmp != NULL){
-        my_putstr(tmp->data);
-        my_putstr("\n");
-        tmp = tmp->next;
-    }
-}
-
 linked_list_t *my_params_to_list(int ac, char *const *av)
 {
     linked_list_t *current = NULL;
@@ -41,6 +30,5 @@ linked_list_t *my_params_to_list(int ac, char *const *av)
     for (int i = 0; i < ac; i++){
         my_put_in_list(&current, av[i]);
     }
-    my_show_list(current);
     return NULL;
 }
